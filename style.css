@@ -578,3 +578,89 @@ h1 em { color: var(--olive); }
     left: 20px;
   }
 }
+
+/* Áreas das capas sem fundos, contornos ou sombras */
+.card-art {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+}
+
+.card:hover .card-art,
+.cover,
+.detail-cover {
+  box-shadow: none;
+}
+
+/* Cantos arredondados das capas */
+.cover,
+.detail-cover {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.cover-image,
+.detail-cover img {
+  border-radius: inherit;
+}
+
+/* Rótulo alinhado à esquerda da capa, acima da imagem */
+.kind {
+  top: 2px;
+  left: 8px;
+  z-index: 2;
+  transform: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+
+
+
+/* Brilhos difusos com efeito de LED */
+.welcome-visual::before,
+.welcome-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: .42;
+  pointer-events: none;
+}
+
+.welcome-visual::before {
+  top: 18%;
+  left: 15%;
+  background: #e2755b;
+}
+
+.welcome-visual::after {
+  right: 14%;
+  bottom: 12%;
+  background: #6da6d2;
+  opacity: .38;
+}
+
+.primary-link,
+.secondary-link,
+.filter-button,
+.status i {
+  transition: box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.primary-link:hover {
+  box-shadow: 0 0 12px #243b5340, 0 0 24px #e2755b35;
+}
+
+.secondary-link:hover,
+.filter-button.selected {
+  box-shadow: 0 0 14px #243b5326;
+}
+
+.status i {
+  box-shadow: 0 0 9px #e2755b8c;
+}

@@ -251,9 +251,9 @@ function renderCatalog() {
 
     return `
     <article class="card" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(item.title)}" data-index="${item.index}">
-      <div class="card-art" style="background:${item.bg}">
+      <div class="card-art${coverImageUrl ? " has-cover-image" : ""}" style="background:${coverImageUrl ? "transparent" : item.bg}">
         <span class="kind">${item.tag}</span>
-        <div class="cover${coverImageUrl ? " has-image" : ""}" style="background:${item.color};color:${item.ink}">
+        <div class="cover${coverImageUrl ? " has-image" : ""}" style="background:${coverImageUrl ? "transparent" : item.color};color:${item.ink}">
           ${coverImageUrl
             ? `<img class="cover-image" src="${coverImageUrl}" data-fallback="${coverImageFallback}" alt="Capa de ${escapeHtml(item.title)}">`
             : `<small>MARGEM · ${item.type.toUpperCase()}</small><strong>${escapeHtml(item.title)}</strong><i>${item.symbol}</i>`}
@@ -379,7 +379,7 @@ function showDetails(index) {
 
   document.querySelector("#details").innerHTML = `
     <div class="detail">
-      <div class="detail-cover${coverImageUrl ? " has-image" : ""}" style="background:${item.color};color:${item.ink}">
+      <div class="detail-cover${coverImageUrl ? " has-image" : ""}" style="background:${coverImageUrl ? "transparent" : item.color};color:${item.ink}">
         ${coverImageUrl
           ? `<img src="${coverImageUrl}" data-fallback="${coverImageFallback}" alt="Capa de ${escapeHtml(item.title)}">`
           : `${item.symbol}<br>${escapeHtml(item.title)}`}
